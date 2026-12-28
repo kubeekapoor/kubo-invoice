@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,22 +9,22 @@
 <title>KUBO INVOICE</title>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/styles.css">
-<meta name="theme-color" content="#f2f2f7">
+<meta name="theme-color" content="#ffffff">
 </head>
 <body>
+<div class="pbar"><button type="button" data-a="volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>Volver al editor</button><button type="button" class="primary" data-a="confirmar">Confirmar PDF</button></div>
 <div id="printSheet"></div>
-<header>
-<div><h1>KUBO INVOICE</h1>
-<p>Generador gratuito de cotizaciones</p></div>
-<div class="ctrls no-print"><button class="theme-toggle" id="quickToggle" type="button" role="switch" aria-checked="false" aria-label="Versión rápida" title="Versión rápida" data-a="rapida"><span class="switch" aria-hidden="true"></span></button>
-<button class="theme-toggle" id="viewToggle" type="button" role="switch" aria-checked="false" aria-label="Vista simplificada" title="Vista simplificada" data-a="vista"><span class="switch" aria-hidden="true"></span></button>
-<button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro" data-a="tema"><span class="switch" aria-hidden="true"></span></button></div>
-</header>
+<header class="top"><div class="bar">
+<div class="brand"><div><h1>KUBO INVOICE</h1><p>Generador de cotizaciones</p></div></div>
+<div class="ctrls">
+<button type="button" class="sw" id="quickToggle" role="switch" aria-checked="false" aria-label="Captura rápida" data-a="rapida"><span class="track" aria-hidden="true"></span></button>
+<button type="button" class="sw" id="themeToggle" role="switch" aria-label="Modo oscuro" aria-checked="false" data-a="tema"><span class="track" aria-hidden="true"></span></button>
+</div>
+</div></header>
 
 <main>
-
-<section>
-<h2>Datos de la empresa</h2>
+<section id="s1">
+<h2 data-n="// 01">Datos de la empresa</h2>
 <div class="grid">
 <div class="field"><label>Nombre comercial</label><input id="empresa" placeholder="Nombre de la empresa"></div>
 <div data-g="1" class="field"><label>Razón social (opcional)</label><input id="razon"></div>
@@ -36,9 +37,8 @@
 <button type="button" class="more no-print" data-m="1" data-t="Razón social y RFC" aria-expanded="false" data-a="desplegar" data-i="1"></button>
 <button type="button" class="more no-print" data-m="2" data-t="Extensión, correo y dirección" aria-expanded="false" data-a="desplegar" data-i="2"></button>
 </section>
-
-<section>
-<h2>Datos de la cotización</h2>
+<section id="s2">
+<h2 data-n="// 02">Datos de la cotización</h2>
 <div class="grid">
 <div data-g="3" class="field"><label>Origen / Elaboró</label><input id="origen" placeholder="Persona que cotiza"></div>
 <div class="field solo-r"><label for="contacto">Contacto</label><input id="contacto" placeholder="Teléfono o correo"></div>
@@ -56,32 +56,32 @@
 </div>
 <button type="button" class="more no-print" data-m="3" data-t="Origen, vigencia y moneda" aria-expanded="false" data-a="desplegar" data-i="3"></button>
 </section>
-
-<section>
-<h2>Productos y servicios</h2>
+<section id="s3">
+<h2 data-n="// 03">Partidas</h2>
+<div class="captura" id="editor"><h3>Agregar nuevo producto</h3>
+<div class="grid"><div class="field"><label for="pCantidad">Cantidad</label><input id="pCantidad" type="number" min="0" step="any" value="1" inputmode="decimal"></div>
+<div class="field"><label for="pUnidad">Unidad</label><input id="pUnidad" placeholder="Pza"></div>
+<div class="field wide"><label for="pDescripcion">Descripción</label><textarea id="pDescripcion" rows="2" placeholder="Producto o servicio"></textarea></div>
+<div class="field"><label for="pPrecio">Precio unitario</label><input id="pPrecio" type="number" min="0" step="any" inputmode="decimal"></div>
+<div class="field"><label for="pCodigo">Código (opcional)</label><input id="pCodigo"></div></div>
+<details id="detImp" class="nr"><summary>Impuesto (opcional)</summary><div class="grid"><div class="field"><label for="pTasa">Impuesto</label><select id="pTasa"><option value="0">0%</option><option value="8">8%</option><option value="16">16%</option><option value="custom">Otro</option></select></div>
+<div class="field" id="campoOtra" hidden><label for="pOtra">Otra tasa (%)</label><input id="pOtra" type="number" min="0" step="any"></div></div></details>
+<details id="detDesc" class="nr"><summary>Descuento (opcional)</summary><div class="grid"><div class="field"><label for="pDesc">Descuento</label><input id="pDesc" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
+<div class="field"><label for="pTipo">Tipo de descuento</label><select id="pTipo"><option value="porcentaje">%</option><option value="monto">$</option></select></div></div></details>
+<p class="warning" id="errorProducto" role="alert"></p>
+<div class="editor-actions"><button type="button" class="primary" id="btnAgregar" data-a="guardar">Aceptar y agregar</button><button type="button" id="btnCancelar" data-a="cancelar" hidden>Cancelar edición</button></div>
+</div>
+<div class="desglose">
+<h3>Productos y servicios</h3>
 <div class="vista"><table>
 <thead><tr><th>Código</th><th class="r">Cantidad</th><th>Unidad</th><th>Descripción</th><th class="r">Precio unitario</th><th class="r">Importe</th><th class="r">Impuesto %</th><th class="r">Descuento</th><th>Tipo</th><th class="r">Total</th><th>Acciones</th></tr></thead>
 <tbody id="lista" aria-live="polite"></tbody></table></div>
-<div class="grid" id="editor">
-<div class="field wide"><label for="pDescripcion">Descripción</label><textarea id="pDescripcion" rows="2" placeholder="Producto o servicio"></textarea></div>
-<div data-g="4" class="field"><label for="pCodigo">Código (opcional)</label><input id="pCodigo"></div>
-<div class="field"><label for="pCantidad">Cantidad</label><input id="pCantidad" type="number" min="0" step="any" value="1" inputmode="decimal"></div>
-<div data-g="4" class="field"><label for="pUnidad">Unidad</label><input id="pUnidad" placeholder="Pza"></div>
-<div class="field"><label for="pPrecio">Precio unitario</label><input id="pPrecio" type="number" min="0" step="any" inputmode="decimal"></div>
-<div data-g="5" class="field"><label for="pTasa">Impuesto</label><select id="pTasa"><option value="0">0%</option><option value="8">8%</option><option value="16">16%</option><option value="custom">Otro</option></select></div>
-<div data-g="5" class="field" id="campoOtra" hidden><label for="pOtra">Otra tasa (%)</label><input id="pOtra" type="number" min="0" step="any"></div>
-<div data-g="5" class="field"><label for="pDesc">Descuento</label><input id="pDesc" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
-<div data-g="5" class="field"><label for="pTipo">Tipo de descuento</label><select id="pTipo"><option value="porcentaje">%</option><option value="monto">$</option></select></div>
 </div>
-<button type="button" class="more no-print" data-m="4" data-t="Código y unidad" aria-expanded="false" data-a="desplegar" data-i="4"></button>
-<button type="button" class="more no-print" data-m="5" data-t="Impuesto y descuento" aria-expanded="false" data-a="desplegar" data-i="5"></button>
-<p class="warning" id="errorProducto" role="alert"></p>
-<div class="editor-actions"><button type="button" class="primary" id="btnAgregar" data-a="guardar">Agregar producto</button><button type="button" id="btnCancelar" data-a="cancelar" hidden>Cancelar edición</button></div>
 </section>
+<section id="s4">
+<h2 data-n="// 04">Resumen de la cotización</h2>
 
-<section>
-<h2>Resumen de la cotización</h2>
-
+<details id="detGlobal"><summary>Descuento global (opcional)</summary>
 <div class="grid global">
 <div class="field"><label for="dgValor">Descuento global</label><input id="dgValor" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></div>
 <div class="field"><label for="dgTipo">Tipo</label><select id="dgTipo"><option value="porcentaje">%</option><option value="monto">$</option></select></div>
@@ -90,6 +90,7 @@
 </div>
 <div class="editor-actions global"><button type="button" data-a="global">Agregar descuento</button></div>
 <p class="warning" id="errorGlobal" role="alert"></p>
+</details>
 <div class="summary">
 <div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
 <div><span>Descuentos</span><strong id="descuentos">$0.00</strong></div>
@@ -103,26 +104,25 @@
 <div id="letra">CERO PESOS 00/100 M.N.</div>
 </div>
 </section>
-
-<section>
-<h2>Notas y condiciones</h2>
+<section id="s5">
+<h2 data-n="// 05">Notas y condiciones</h2>
 <textarea id="notas" placeholder="Escribe aquí las condiciones, observaciones o notas de la cotización..."></textarea>
 </section>
-
 <div class="actions no-print">
-<button class="primary" data-a="pdf">↓ Generar / Descargar PDF</button>
+<button class="primary" data-a="pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></svg>Generar PDF</button>
+<button hidden class="secondary" data-a="cargar">⇧ Cargar XML</button>
+<input id="xmlFile" type="file" accept=".xml,application/xml,text/xml" class="no-print" hidden>
+<button hidden class="secondary" data-a="exportar">⇩ Exportar XML</button>
 <button class="secondary" data-a="nueva">Nueva cotización</button>
 </div>
-<footer class="small">
-<p><strong>KUBO INVOICE</strong> crea cotizaciones completas, simplificadas o rápidas con impuestos, descuentos y PDF; no es factura ni comprobante fiscal.</p>
-<p><strong>Aviso:</strong> impuestos solo para México.</p>
-<p><strong>Privacidad:</strong> se procesa en tu navegador, sin enviarse; solo recuerda tema, vista y modo rápido; la cotización se borra al cerrar.</p>
-<a class="github-btn" href="https://github.com/kubeekapoor/kubo-invoice" target="_blank" rel="noopener noreferrer" aria-label="Ver repositorio en GitHub">
-<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-GitHub
-</a>
-</footer>
 </main>
+<footer class="small">
+<p><strong>KUBO INVOICE</strong> crea cotizaciones en vista normal o captura rápida, con impuestos, descuentos y exportación a PDF. No es una factura ni un comprobante fiscal.</p>
+<p><strong>Aviso:</strong> por el momento, la lógica de impuestos está pensada para uso exclusivo en México.</p>
+<p><strong>Privacidad:</strong> lo que capturas se procesa en tu navegador; la aplicación no lo envía ni lo guarda en servidores. Solo recuerda en tu dispositivo el tema y el tipo de vista. Al cerrar la página, la cotización se borra.</p>
+<a class="btn" href="https://github.com/kubeekapoor/kubo-invoice" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg>GitHub</a>
+</footer>
+<div class="mobilebar"><div>Total estimado<strong id="totalMovil">$0.00</strong></div><button type="button" class="primary" data-a="pdf">Generar PDF</button></div>
 
 <script src="js/app.js"></script>
 </body>
