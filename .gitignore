@@ -1,0 +1,24 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs y temporales
+*.log
+.cache/
+tmp/
+
+# Dependencias y builds (por si se agregan después)
+node_modules/
+dist/
+build/
+
+# Variables de entorno
+.env
+.env.*
