@@ -67,6 +67,6 @@ Fuente [Inter](https://fonts.google.com/specimen/Inter), licencia SIL Open Font 
 
 Autor: KUBEE KAPOOR.
 
-Repositorio: [kubeekapor/kubo-invoice](https://github.com/kubeekapor/kubo-invoice).
+Repositorio: [kubeekapoor/kubo-invoice](https://github.com/kubeekapoor/kubo-invoice).
 
 Código bajo licencia MIT: gratuito y de código abierto (consulta el archivo `LICENSE` del repositorio). La fuente Inter conserva su licencia SIL OFL 1.1 (ver `css/OFL.txt`).
